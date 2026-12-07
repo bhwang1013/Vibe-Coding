@@ -932,13 +932,13 @@
           <li><span class="rule-label">Account Size</span><span class="rule-value">$100,000</span></li>
           <li><span class="rule-label">Daily Trailing Drawdown</span><span class="rule-value" style="color:var(--red)">−$3,000</span></li>
           <li><span class="rule-label">Max Account Drawdown</span><span class="rule-value" style="color:var(--red)">$97,000 floor</span></li>
-          <li><span class="rule-label">Challenge Fee</span><span class="rule-value" style="color:var(--red)">−$60</span></li>
-          <li><span class="rule-label">Activation Fee</span><span class="rule-value" style="color:var(--red)">−$140</span></li>
-          <li><span class="rule-label">Withdrawal Fee</span><span class="rule-value" style="color:var(--yellow)">4% (×0.96)</span></li>
-          <li><span class="rule-label">Challenge Week 1 Goal</span><span class="rule-value" style="color:var(--green)">$100K → $103K</span></li>
-          <li><span class="rule-label">Challenge Week 2 Goal</span><span class="rule-value" style="color:var(--green)">$103K → $106K</span></li>
+          <li><span class="rule-label">Challenge All-In Fee</span><span class="rule-value" style="color:var(--red)">−$160</span></li>
+          <li><span class="rule-label">Activation</span><span class="rule-value" style="color:var(--green)">Start trading funded</span></li>
+          <li><span class="rule-label">Expenses &amp; Taxes</span><span class="rule-value" style="color:var(--yellow)">×0.4 kept</span></li>
+          <li><span class="rule-label">Challenge Weeks 1–2</span><span class="rule-value" style="color:var(--green)">$100K → $103K</span></li>
+          <li><span class="rule-label">Challenge Weeks 3–4</span><span class="rule-value" style="color:var(--green)">$103K → $106K</span></li>
           <li><span class="rule-label">Position Size (Challenge)</span><span class="rule-value" style="color:var(--blue)">2× Normal</span></li>
-          <li><span class="rule-label">Max Accounts</span><span class="rule-value" style="color:var(--purple)">Up to 20</span></li>
+          <li><span class="rule-label">Max Accounts</span><span class="rule-value" style="color:var(--purple)">10</span></li>
         </ul>
       </div>
 
@@ -968,7 +968,7 @@
 // ─────────────────────────────────────────────
 // Constants
 // ─────────────────────────────────────────────
-const APEX = { withdrawFee: 0.96, taxKeep: 0.6 };
+const APEX = { netKeep: 0.4 };
 const SESSION_START_H = 7, SESSION_END_H = 9; // PT hours
 
 // ─────────────────────────────────────────────
@@ -977,12 +977,12 @@ const SESSION_START_H = 7, SESSION_END_H = 9; // PT hours
 const PREP_STEPS = [
   {
     platform: "TradingView — 5-Min & 1-Hour Charts",
-    text: "Mark up Confluence Fibonacci Retracement Strategy for potential trades",
+    text: "Mark up Confluence Fibonacci Retracement Strategy for potential trades (if reasonably plausible during the trading session)",
     detail: "Look for price ideally pulling back to a VWAP Band. That pullback into the band is where the retracement setup plays out."
   },
   {
     platform: "TradingView — 5-Min & 1-Hour Charts",
-    text: "Mark up Overextended Trendline Break Strategy for potential trades",
+    text: "Mark up Overextended Trendline Break Strategy for potential trades (if reasonably plausible during the trading session)",
     detail: "Look for price ideally reaching a 1-Hour key level. That is where the overextension sets up the break."
   },
   {
@@ -1084,17 +1084,17 @@ function resetChecklist() {
 // Account — Payout table
 // ─────────────────────────────────────────────
 const PAYOUTS = [
-  { before: 104500, after: 102500, gross: 2000 },
-  { before: 105500, after: 103000, gross: 2500 },
-  { before: 106000, after: 103500, gross: 2500 },
-  { before: 106500, after: 103500, gross: 3000 },
-  { before: 106500, after: 102500, gross: 4000 },
-  { before: 105500, after: 101500, gross: 4000 },
+  { before: 106000, after: 104000, gross: 2000 },
+  { before: 107000, after: 104500, gross: 2500 },
+  { before: 107500, after: 105000, gross: 2500 },
+  { before: 108000, after: 105000, gross: 3000 },
+  { before: 108000, after: 104000, gross: 4000 },
+  { before: 107000, after: 103100, gross: 3900 },
 ];
 
 const payoutTbody = document.getElementById('payout-tbody');
 PAYOUTS.forEach((p, i) => {
-  const net = (p.gross * APEX.withdrawFee).toFixed(2);
+  const net = (p.gross * APEX.netKeep).toFixed(0);
   payoutTbody.innerHTML += `
     <tr>
       <td><span class="tag tag-blue">${i + 1}</span></td>
@@ -1109,13 +1109,13 @@ PAYOUTS.forEach((p, i) => {
 // ─────────────────────────────────────────────
 const challengeEl = document.getElementById('challenge-steps');
 [
-  { label: 'Challenge Fee', val: '−$60', color: 'var(--red)' },
+  { label: 'All-In Fee', val: '−$160', color: 'var(--red)' },
   null,
-  { label: 'Week 1', val: '$100K → $103K', color: 'var(--green)' },
+  { label: 'Weeks 1–2', val: '$100K → $103K', color: 'var(--green)' },
   null,
-  { label: 'Week 2', val: '$103K → $106K', color: 'var(--green)' },
+  { label: 'Weeks 3–4', val: '$103K → $106K', color: 'var(--green)' },
   null,
-  { label: 'Activation Fee', val: '−$140', color: 'var(--red)' },
+  { label: 'Activation', val: 'Trade Funded', color: 'var(--blue)' },
   null,
   { label: 'PASS EVAL', val: '🎉 Funded!', color: 'var(--yellow)' },
 ].forEach(item => {

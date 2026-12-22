@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Futures Trading Strategy — Apex Trader $100K</title>
+<title>Futures Trading System</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
 
@@ -808,10 +808,10 @@
 <!-- ─── Header ─── -->
 <header>
   <div class="logo">
-    <div class="logo-icon">AT</div>
+    <div class="logo-icon">FT</div>
     <div>
-      <div class="logo-text">Apex Trader // $100K</div>
-      <div class="logo-sub">Tactical Trading System — NY Session</div>
+      <div class="logo-text">Futures Trading System</div>
+      <div class="logo-sub">NY Session — 7–9 AM PT</div>
     </div>
   </div>
   <div class="session-widget">
@@ -829,7 +829,6 @@
 <!-- ─── Navigation ─── -->
 <nav id="nav">
   <button class="tab-btn active" data-tab="protocol"><span class="tab-emoji">✅</span>Protocol</button>
-  <button class="tab-btn" data-tab="account"><span class="tab-emoji">💼</span>Account</button>
 </nav>
 
 <!-- ─── Main ─── -->
@@ -900,67 +899,6 @@
     </div>
   </section>
 
-  <!-- ════════════════════════════ ACCOUNT ════════════════════════════ -->
-  <section class="tab-section" id="tab-account">
-    <div class="section-header">
-      <div class="section-title">Apex Trader $100K Account</div>
-      <div class="section-desc">Know your account rules cold. Breaking any rule on a funded account means losing the account.</div>
-    </div>
-
-    <div class="grid-3" style="margin-bottom:16px">
-      <div class="stat-card">
-        <div class="stat-label">Starting Balance</div>
-        <div class="stat-value">$100K</div>
-        <div class="stat-sub">Challenge / Funded</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">EOD Trailing Threshold</div>
-        <div class="stat-value red">−$3,000</div>
-        <div class="stat-sub">Max daily drawdown</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Max Loss Limit</div>
-        <div class="stat-value yellow">$97,000</div>
-        <div class="stat-sub">Account disabled below this</div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title"><span>📏</span> Account Rules Reference</div>
-        <ul class="rule-list">
-          <li><span class="rule-label">Account Size</span><span class="rule-value">$100,000</span></li>
-          <li><span class="rule-label">Daily Trailing Drawdown</span><span class="rule-value" style="color:var(--red)">−$3,000</span></li>
-          <li><span class="rule-label">Max Account Drawdown</span><span class="rule-value" style="color:var(--red)">$97,000 floor</span></li>
-          <li><span class="rule-label">Challenge All-In Fee</span><span class="rule-value" style="color:var(--red)">−$160</span></li>
-          <li><span class="rule-label">Activation</span><span class="rule-value" style="color:var(--green)">Start trading funded</span></li>
-          <li><span class="rule-label">Expenses &amp; Taxes</span><span class="rule-value" style="color:var(--yellow)">×0.4 kept</span></li>
-          <li><span class="rule-label">Challenge Weeks 1–2</span><span class="rule-value" style="color:var(--green)">$100K → $103K</span></li>
-          <li><span class="rule-label">Challenge Weeks 3–4</span><span class="rule-value" style="color:var(--green)">$103K → $106K</span></li>
-          <li><span class="rule-label">Position Size (Challenge)</span><span class="rule-value" style="color:var(--blue)">2× Normal</span></li>
-          <li><span class="rule-label">Max Accounts</span><span class="rule-value" style="color:var(--purple)">10</span></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>💸</span> Withdrawal Schedule</div>
-        <table class="payout-table">
-          <thead>
-            <tr>
-              <th>#</th><th>Before</th><th>After</th><th>Payout</th>
-            </tr>
-          </thead>
-          <tbody id="payout-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>🏆</span> Challenge Path</div>
-      <div class="challenge-steps" id="challenge-steps"></div>
-    </div>
-  </section>
-
 
 </main>
 
@@ -968,7 +906,6 @@
 // ─────────────────────────────────────────────
 // Constants
 // ─────────────────────────────────────────────
-const APEX = { netKeep: 0.4 };
 const SESSION_START_H = 7, SESSION_END_H = 9; // PT hours
 
 // ─────────────────────────────────────────────
@@ -1080,56 +1017,6 @@ function resetChecklist() {
   renderList('plan-checklist', PLAN_STEPS, 4);
 }
 
-// ─────────────────────────────────────────────
-// Account — Payout table
-// ─────────────────────────────────────────────
-const PAYOUTS = [
-  { before: 106000, after: 104000, gross: 2000 },
-  { before: 107000, after: 104500, gross: 2500 },
-  { before: 107500, after: 105000, gross: 2500 },
-  { before: 108000, after: 105000, gross: 3000 },
-  { before: 108000, after: 104000, gross: 4000 },
-  { before: 107000, after: 103100, gross: 3900 },
-];
-
-const payoutTbody = document.getElementById('payout-tbody');
-PAYOUTS.forEach((p, i) => {
-  const net = (p.gross * APEX.netKeep).toFixed(0);
-  payoutTbody.innerHTML += `
-    <tr>
-      <td><span class="tag tag-blue">${i + 1}</span></td>
-      <td>$${p.before.toLocaleString()}</td>
-      <td class="td-red">$${p.after.toLocaleString()}</td>
-      <td class="td-green">+$${p.gross.toLocaleString()} → $${parseFloat(net).toLocaleString()}</td>
-    </tr>`;
-});
-
-// ─────────────────────────────────────────────
-// Account — Challenge steps
-// ─────────────────────────────────────────────
-const challengeEl = document.getElementById('challenge-steps');
-[
-  { label: 'All-In Fee', val: '−$160', color: 'var(--red)' },
-  null,
-  { label: 'Weeks 1–2', val: '$100K → $103K', color: 'var(--green)' },
-  null,
-  { label: 'Weeks 3–4', val: '$103K → $106K', color: 'var(--green)' },
-  null,
-  { label: 'Activation', val: 'Trade Funded', color: 'var(--blue)' },
-  null,
-  { label: 'PASS EVAL', val: '🎉 Funded!', color: 'var(--yellow)' },
-].forEach(item => {
-  if (item === null) {
-    challengeEl.innerHTML += '<div class="ch-arrow">→</div>';
-  } else {
-    challengeEl.innerHTML += `
-      <div class="ch-step">
-        <div class="ch-step-label">${item.label}</div>
-        <div class="ch-step-val" style="color:${item.color}">${item.val}</div>
-      </div>`;
-  }
-});
-
 
 // ─────────────────────────────────────────────
 // Tab switching
@@ -1207,7 +1094,7 @@ const GLOSSARY = {
   'confluence': 'Confluence: When multiple independent signals or indicators agree on the same direction. More confluences = higher probability trade. Example: Price above VWAP on SPX, ES, AND NQ all at once.',
   'aoi': 'Area of Interest (AOI): A rectangular price zone where you expect a trade setup to form — defined by a VWAP band and a Fibonacci level.',
   'tp': 'Take Profit (TP): Your predetermined exit price where you lock in gains. TP1 = conservative, TP2 = standard, TP3 = extended. Always set before entering a trade.',
-  'trailing drawdown': 'Trailing Drawdown: Apex\'s risk rule where the max loss limit "trails" as your account balance grows. If your account peaks at $105,000, the max loss floor moves up with it.',
+  'trailing drawdown': 'Trailing Drawdown: A risk rule where the max loss limit "trails" as your account balance grows. If your account peaks at $105,000, the max loss floor moves up with it.',
 };
 
 const tooltipEl = document.getElementById('tooltip-popup');

@@ -48,7 +48,7 @@
       top: 0;
       z-index: 200;
       text-align: center;
-      padding: 26px 20px 20px;
+      padding: 6px 16px 5px;
       background: linear-gradient(to bottom, rgba(7,7,8,0.97), rgba(7,7,8,0.88));
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -64,24 +64,24 @@
     }
     .hdr-monogram {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
+      font-size: 7.5px;
       font-weight: 600;
-      letter-spacing: 7px;
-      text-indent: 7px;
+      letter-spacing: 6px;
+      text-indent: 6px;
       color: var(--champagne);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 3px;
     }
     .hdr-rule {
-      width: 34px; height: 1px;
-      margin: 0 auto 10px;
+      width: 22px; height: 1px;
+      margin: 0 auto 3px;
       background: linear-gradient(90deg, transparent, var(--champagne-d), transparent);
     }
     .hdr-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
+      font-size: 15px;
       font-weight: 500;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       color: var(--ivory);
       line-height: 1.1;
     }
@@ -90,8 +90,8 @@
       color: var(--champagne-l);
     }
     .hdr-subtitle {
-      margin-top: 7px;
-      font-size: 9px;
+      margin-top: 1px;
+      font-size: 6.5px;
       font-weight: 400;
       letter-spacing: 5px;
       text-indent: 5px;
@@ -103,7 +103,7 @@
     .wrap {
       max-width: 680px;
       margin: 0 auto;
-      padding: 0 18px 120px;
+      padding: 0 14px 60px;
     }
 
     /* ── DAY TABS ── */
@@ -111,7 +111,7 @@
       display: flex;
       justify-content: flex-start;
       gap: 2px;
-      padding: 22px 0 4px;
+      padding: 4px 0 1px;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -119,13 +119,13 @@
     .tabs-row::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 1 0 auto;
-      min-width: 62px;
-      padding: 12px 10px 14px;
+      min-width: 42px;
+      padding: 4px 4px 5px;
       background: transparent;
       border: none;
       color: var(--smoke);
       font-family: 'Jost', sans-serif;
-      font-size: 10.5px;
+      font-size: 8.5px;
       font-weight: 500;
       letter-spacing: 3px;
       text-indent: 3px;
@@ -163,8 +163,8 @@
     .prog-row {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 14px 0 22px;
+      gap: 8px;
+      padding: 3px 0 5px;
     }
     .prog-track {
       flex: 1;
@@ -183,7 +183,7 @@
     }
     .prog-lbl {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
+      font-size: 10px;
       font-style: italic;
       color: var(--pearl);
       white-space: nowrap;
@@ -198,8 +198,8 @@
     /* ── ALERT ── */
     .alert {
       position: relative;
-      margin-bottom: 26px;
-      padding: 18px 22px;
+      margin-bottom: 4px;
+      padding: 3px 8px;
       background: linear-gradient(135deg, rgba(212,183,120,0.06), rgba(212,183,120,0.02));
       border: 1px solid var(--hairline);
       text-align: center;
@@ -215,23 +215,22 @@
     .alert::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
     .alert::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
     .alert-txt {
-      font-size: 11px;
+      font-size: 7px;
       font-weight: 300;
-      line-height: 1.9;
-      letter-spacing: 0.08em;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
       color: var(--champagne-l);
       text-transform: uppercase;
-      font-size: 9.5px;
     }
 
     /* ── ACTIONS ── */
     .actions-row {
       display: flex;
       justify-content: center;
-      margin-bottom: 28px;
+      margin-bottom: 5px;
     }
     .btn-reset {
-      padding: 10px 26px;
+      padding: 4px 14px;
       background: transparent;
       border: 1px solid var(--hairline-2);
       color: var(--smoke);
@@ -251,7 +250,7 @@
 
     /* ── SECTION CARD ── */
     .card {
-      margin-bottom: 18px;
+      margin-bottom: 5px;
       background: linear-gradient(180deg, var(--obsidian), var(--graphite));
       border: 1px solid var(--hairline-2);
       box-shadow: 0 18px 45px -18px var(--shadow);
@@ -261,8 +260,8 @@
     .card-head {
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 22px 24px;
+      gap: 8px;
+      padding: 5px 10px;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
@@ -281,7 +280,7 @@
     .card-meta { flex: 1; min-width: 0; }
     .card-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 1.5px;
       color: var(--ivory);
@@ -305,9 +304,9 @@
       white-space: nowrap;
     }
     .card-sub {
-      margin-top: 5px;
+      margin-top: 1px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 14px;
+      font-size: 9px;
       font-style: italic;
       color: var(--smoke);
       letter-spacing: 0.5px;
@@ -329,8 +328,8 @@
 
     /* Sub-heading inside card */
     .sub-heading {
-      padding: 16px 24px 12px;
-      font-size: 8.5px;
+      padding: 8px 14px 6px;
+      font-size: 7.5px;
       font-weight: 500;
       letter-spacing: 3.5px;
       text-indent: 3.5px;
@@ -354,8 +353,8 @@
     .chk-item {
       display: flex;
       align-items: flex-start;
-      gap: 18px;
-      padding: 15px 24px;
+      gap: 7px;
+      padding: 2px 10px;
       border-bottom: 1px solid var(--hairline-2);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -364,8 +363,8 @@
     .chk-item:last-child { border-bottom: none; }
     .chk-item:hover { background: rgba(212,183,120,0.03); }
     .chk-box {
-      width: 19px;
-      height: 19px;
+      width: 12px;
+      height: 12px;
       border: 1px solid rgba(212,183,120,0.35);
       border-radius: 50%;
       flex-shrink: 0;
@@ -384,16 +383,16 @@
     .chk-tick {
       display: none;
       color: #14120c;
-      font-size: 10px;
+      font-size: 8px;
       font-weight: 600;
       line-height: 1;
     }
     .chk-item.done .chk-tick { display: block; }
     .chk-txt {
       flex: 1;
-      font-size: 13.5px;
+      font-size: 10.5px;
       font-weight: 300;
-      line-height: 1.65;
+      line-height: 1.25;
       color: var(--ivory);
       letter-spacing: 0.03em;
       transition: color 0.25s ease, opacity 0.25s ease;
@@ -407,11 +406,11 @@
     }
     .itag {
       display: inline-block;
-      margin-left: 10px;
-      padding: 2px 7px 1px;
+      margin-left: 6px;
+      padding: 1px 5px 1px;
       border: 1px solid var(--hairline);
       font-family: 'Jost', sans-serif;
-      font-size: 7px;
+      font-size: 6px;
       font-weight: 500;
       letter-spacing: 2px;
       text-indent: 2px;
